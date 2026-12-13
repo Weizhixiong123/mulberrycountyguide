@@ -4,7 +4,13 @@ English unofficial Roblox guide for https://mulberrycountyguide.wiki. Built with
 
 ## Local development
 
-Run `npm ci`, then `npm run dev`. Run `npm run build` for static output in `dist/` and `npm run preview` to inspect it. Cloudflare Pages can use that build command and output directory.
+Run `npm ci`, then `npm run dev`. Run `npm run build` for static output in `dist/` and `npm run preview` to inspect it.
+
+## Deploy to Cloudflare Workers
+
+Use Node 24.22 or a newer supported Node 24 release. Authenticate with `npx cf auth login` on a local machine, then run `npm run deploy`. The script builds Astro and uploads only `dist/` as Workers Static Assets. To validate the build without publishing, run `npm run build` followed by `npx cf deploy dist --dry-run`.
+
+The Worker is named `mulberrycountyguide`. The custom domain, directory routing and custom 404 handling are set in `cloudflare.config.ts`. The workers.dev route is disabled. For Workers Builds, use `npm run build` and the deploy command `npx cf deploy dist` on main.
 
 ## Editing
 
