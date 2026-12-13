@@ -1,0 +1,10 @@
+---
+import { ADS } from '../data/ads';
+const src = `${ADS.host}/21/${ADS.nativeKey}`;
+const id = `container-${ADS.nativeKey}`;
+---
+<div class="ad ad-native">
+  <span class="ad-label">Advertisement</span>
+  <script is:inline async fetchpriority="high" data-cfasync="false" src={src}></script>
+  <div id={id}></div>
+</div>

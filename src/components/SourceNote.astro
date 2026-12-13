@@ -1,0 +1,15 @@
+﻿---
+const sources = {
+ one:['Volume 1 route','https://mulberrycounty.wiki/walkthrough/'],
+ two:['Treyex Gaming’s Silo walkthrough','https://www.treyexgaming.com/mulberry-county-volume-2-walkthrough/'],
+ school:['Homework tables','https://mulberrycounty-wiki.wiki/guides/homework-answers/'],
+ files:['Player-reported combinations','https://mulberrycounty.wiki/codes/'],
+ tape:['Tape locations','https://mulberrycounty-wiki.wiki/guides/secret-tapes/'],
+ badges:['Roblox badge descriptions','https://badges.roblox.com/v1/universes/9297902951/badges?limit=100'],
+};
+interface Props { refs:(keyof typeof sources)[] }
+const {refs}=Astro.props;
+---
+<div class="note source-note"><strong>Sources</strong>
+<ul>{refs.map(key=><li><a href={sources[key][1]}>{sources[key][0]}</a></li>)}</ul>
+<p>Community routes may change in beta. <a href="/about/">How we check guides</a></p></div>

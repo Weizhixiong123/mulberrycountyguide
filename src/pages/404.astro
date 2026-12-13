@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, SEARCH_DEFAULT } from '../data/nav';
+---
+<Base title={`Page not found | ${SITE_NAME}`} description="This page doesn't exist." h1="Page not found" updated="2026-12-13" noindex>
+<p>This page doesn't exist. Go back to the <a href="/">home page</a> or start with the <a href={SEARCH_DEFAULT}>Volume 1 walkthrough</a>.</p>
+</Base>

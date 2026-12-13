@@ -1,0 +1,33 @@
+---
+// Loads exactly one iframe banner in place. With `mobile` set, screens narrower than
+// `breakpoint` get the mobile size instead of `desktop`. minWidth/maxWidth skip loading
+// entirely outside a viewport range, so an ad hidden by CSS never loads.
+import { ADS, type Banner } from '../data/ads';
+
+interface Props {
+  desktop: Banner;
+  mobile?: Banner;
+  breakpoint?: number;
+  /** Only load at or above this viewport width (px). */
+  minWidth?: number;
+  /** Only load below this viewport width (px). */
+  maxWidth?: number;
+  class?: string;
+}
+
+const { desktop, mobile = desktop, breakpoint = 768, minWidth = 0, maxWidth = 0, class: className = '' } = Astro.props;
+const host = ADS.host;
+---
+<div class={`ad ${className}`}>
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot">
+    <script is:inline define:vars={{ desktop, mobile, breakpoint, host, minWidth, maxWidth }}>
+      var w = window.innerWidth;
+      if (!((minWidth && w < minWidth) || (maxWidth && w >= maxWidth))) {
+        var b = w >= breakpoint ? desktop : mobile;
+        window.atOptions = { key: b.key, format: 'iframe', height: b.height, width: b.width, params: {} };
+        document.write('<scr' + 'ipt data-cfasync="false" src="' + host + '/22/' + b.key + '"></scr' + 'ipt>');
+      }
+    </script>
+  </div>
+</div>

@@ -1,0 +1,234 @@
+---
+import '@fontsource/oswald/latin-700.css';
+import '@fontsource-variable/archivo/index.css';
+import '../styles/global.css';
+import { SIDEBAR, MAIN_NAV, SITE_NAME, SITE_TAGLINE, DEVELOPER, ROBLOX_URL, SEARCH_WORDS, SEARCH_DEFAULT } from '../data/nav';
+import { relatedFor } from '../data/related';
+import { PAGE_IMAGES } from '../data/images';
+import { ADS } from '../data/ads';
+import AdBanner from '../components/AdBanner.astro';
+import AdNative from '../components/AdNative.astro';
+import Shot from '../components/Shot.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  /** YYYY-MM-DD. Shown on the page and used as the sitemap <lastmod>. */
+  updated: string;
+  noindex?: boolean;
+  /** Section this page sits under, for breadcrumbs. */
+  parent?: { href: string; label: string };
+}
+
+const { title, description, h1, updated, noindex = false, parent } = Astro.props;
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const related = noindex ? [] : relatedFor(path);
+const showAds = ADS.enabled && !noindex && path !== '/about/';
+const canonical = new URL(path, Astro.site).href;
+const home = new URL('/', Astro.site).href;
+const image = PAGE_IMAGES[path];
+const section = SIDEBAR.find((g) => g.links.some((l) => l.href === path))?.title ?? 'Guides';
+
+const SKY_MIN = 1640; // px; side banners need 1240px content + 2 x (160px ad + gap). Matches 102.5rem in CSS.
+const showSky = showAds && ADS.skyscraper.key !== '';
+const RAIL_MIN = 1200; // px; the contents rail shows from this width (75rem in global.css)
+
+// Render the page body once so every <h2> gets an id and we can build "On this page".
+const bodyHtml = await Astro.slots.render('default');
+const toc: { id: string; html: string }[] = [];
+const usedIds = new Set<string>();
+const body = bodyHtml.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+  const text = inner.replace(/<span class="visually-hidden"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+  const base = text.toLowerCase().replace(/&[#\w]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+  let id = base;
+  for (let i = 2; usedIds.has(id); i++) id = `${base}-${i}`;
+  usedIds.add(id);
+  toc.push({ id, html: text });
+  return `<h2 id="${id}">${inner}</h2>`;
+});
+const pages = SIDEBAR.flatMap((g) => g.links);
+
+const ld = isHome
+  ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: home }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent.label, item: new URL(parent.href, Astro.site).href }] : []),
+        { '@type': 'ListItem', position: parent ? 3 : 2, name: h1, item: canonical },
+      ],
+    };
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL('/volume-two.png', Astro.site).href}>
+<meta property="og:image:width" content="768">
+<meta property="og:image:height" content="432">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100f10">
+<link rel="icon" href="/key.png" type="image/png">
+<link rel="sitemap" href="/sitemap-index.xml">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/">
+      <img class="brand-icon" src="/key.png" alt="" width="38" height="38">
+      <span class="brand-text"><span class="brand-name">{SITE_NAME}</span><span class="brand-sub">{SITE_TAGLINE}</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      {MAIN_NAV.map((n) => (
+        <a href={n.href} aria-current={path === n.href || parent?.href === n.href ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <form class="search" role="search" action="/" data-search>
+      <label class="visually-hidden" for="page-search">Find a guide</label>
+      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <input id="page-search" name="q" type="search" list="page-list" placeholder="Search" autocomplete="off">
+      <datalist id="page-list">
+        {pages.map((p) => <option value={p.label} data-href={p.href} />)}
+      </datalist>
+    </form>
+  </div>
+</header>
+
+{showSky && (
+  <>
+    <aside class="sky sky-l" aria-label="Advertisement"><AdBanner desktop={ADS.skyscraper} minWidth={SKY_MIN} /></aside>
+    <aside class="sky sky-r" aria-label="Advertisement"><AdBanner desktop={ADS.skyscraper} minWidth={SKY_MIN} /></aside>
+  </>
+)}
+<div class="wrap page-wrap">
+{isHome ? (
+  <main id="main" class="home">
+    <h1 class="visually-hidden">{h1}</h1>
+    <Fragment set:html={body} />
+    {showAds && <AdNative />}
+  </main>
+) : (
+  <>
+    <details class="mobile-nav">
+      <summary>Browse guides</summary>
+      {SIDEBAR.map((g) => (
+        <div class="side-group">
+          <p class="side-title">{g.title}</p>
+          <ul>{g.links.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </details>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span> {parent && (<><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span> </>)}<span aria-current="page">{h1}</span>
+    </nav>
+    <div class="doc-grid">
+      <aside class="side-nav" aria-label="All guides">
+        {SIDEBAR.map((g) => (
+          <nav class="side-group" aria-label={g.title}>
+            <p class="side-title">{g.title}</p>
+            <ul>{g.links.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+          </nav>
+        ))}
+      </aside>
+
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="doc-section">{parent?.label ?? section}</p>
+          <h1>{h1}</h1>
+          <p class="doc-lede">{description}</p>
+          <ul class="chips">
+            <li>Updated {updated}</li>
+            <li>Community guide</li>
+          </ul>
+        </header>
+        {image && (
+          <figure class="doc-shot">
+            <Shot shot={image} eager />
+            <figcaption>Artwork by {DEVELOPER}</figcaption>
+          </figure>
+        )}
+        {showAds && <AdBanner desktop={ADS.leaderboard} mobile={ADS.mobile} class="ad-top" />}
+        <div class="doc-body">
+          <Fragment set:html={body} />
+          {showAds && <AdBanner desktop={ADS.rectangle} maxWidth={RAIL_MIN} class="ad-rect ad-rect-inline" />}
+          {related.length > 0 && (
+            <nav class="related" aria-labelledby="related-title">
+              <h2 id="related-title">Next guides</h2>
+              <ul class="guide-list">
+                {related.map((r) => (
+                  <li><a class="guide-link" href={r.href}><span class="guide-title">{r.label}</span><span class="guide-desc">{r.note}</span></a></li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {showAds && <AdNative />}
+        </div>
+      </main>
+
+      <aside class="doc-rail" aria-label="On this page">
+        <div class="rail-sticky">
+          {toc.length >= 2 && (
+            <nav class="toc" aria-labelledby="toc-title">
+              <p id="toc-title" class="toc-title">On this page</p>
+              <ul>{toc.map((t) => <li><a href={`#${t.id}`} set:html={t.html} /></li>)}</ul>
+            </nav>
+          )}
+          {showAds && <AdBanner desktop={ADS.rectangle} minWidth={RAIL_MIN} class="ad-rect ad-rect-side" />}
+        </div>
+      </aside>
+    </div>
+  </>
+)}
+</div>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <div>
+      <p class="foot-name">{SITE_NAME}</p>
+      <p>An independent player guide. Not affiliated with {DEVELOPER}.</p>
+      <p>Game art and badges © {DEVELOPER}.</p>
+    </div>
+    <ul class="foot-nav">
+      <li><a href="/about/">About &amp; sources</a></li>
+      <li><a href={ROBLOX_URL} rel="nofollow">Play on Roblox</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script is:inline define:vars={{ words: SEARCH_WORDS, fallback: SEARCH_DEFAULT }}>
+  // Search: exact/partial page-name match first, then game-vocabulary regexes, then the fallback page.
+  var opts = Array.prototype.slice.call(document.querySelectorAll('#page-list option'));
+  var rules = words.map(function (w) { return [new RegExp(w[0]), w[1]]; });
+  function go(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return;
+    var hit = opts.find(function (o) { return o.value.toLowerCase() === q; })
+      || opts.find(function (o) { return o.value.toLowerCase().indexOf(q) !== -1; });
+    if (hit) { location.href = hit.dataset.href; return; }
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(q)) { location.href = rules[i][1]; return; }
+    location.href = fallback;
+  }
+  document.querySelectorAll('[data-search]').forEach(function (form) {
+    form.addEventListener('submit', function (e) { e.preventDefault(); go(form.q.value); });
+    form.q.addEventListener('change', function () {
+      var hit = opts.find(function (o) { return o.value === form.q.value; });
+      if (hit) location.href = hit.dataset.href;
+    });
+  });
+</script>
+</body>
+</html>

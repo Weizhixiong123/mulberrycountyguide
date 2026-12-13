@@ -1,0 +1,110 @@
+---
+// Home page. Sections, in order: hero (screenshot + search + quick links), trust row, image cards,
+// guidebook (feature + rows) beside a game card, help banner, FAQ.
+// Fill with REAL topics from the keyword research; every card must link to a page that exists.
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import AdBanner from '../components/AdBanner.astro';
+import { HERO, PAGE_IMAGES } from '../data/images';
+import { ROBLOX_URL, SITE_NAME, GAME_NAME, DEVELOPER } from '../data/nav';
+import { ADS } from '../data/ads';
+
+import { guides as g } from '../data/nav';
+const browse = [g.one,g.two,g.homework,g.codes];
+const guidebook = [g.quiz,g.closet,g.tapes,g.badges];
+---
+<Base
+  title={`${SITE_NAME}: Walkthroughs, Answers & Codes`}
+  description="Follow both Mulberry County walkthroughs on Roblox, check homework and EFI2 answers, open the classified files and track badges from The Miller House onward."
+  h1={SITE_NAME}
+  updated="2026-12-13"
+>
+<section class="hero" aria-labelledby="hero-title">
+  <Shot shot={HERO} eager class="hero-img" />
+  <div class="hero-body">
+    <p class="hero-kicker">Roblox horror &nbsp; / &nbsp; Volumes 1 &amp; 2</p>
+    <h2 id="hero-title" class="hero-title">{GAME_NAME} <span>Guide</span></h2>
+    <p class="hero-lead">Find your way through the Miller House and the Silo Program with step-by-step routes, puzzle answers and secret tapes.</p>
+    <form class="hero-search" role="search" action="/" data-search>
+      <label class="visually-hidden" for="hero-q">Search the wiki</label>
+      <input id="hero-q" name="q" type="search" list="page-list" placeholder="Search guides, codes, badges" autocomplete="off">
+      <button type="submit">Find guide</button>
+    </form>
+    <p class="hero-links">
+      <a href={g.homework.href}>Homework answers</a><a href={g.quiz.href}>EFI2 quiz</a><a href={g.codes.href}>Lock codes</a>
+    </p>
+  </div>
+  <p class="hero-credit">Art by {DEVELOPER}</p>
+</section>
+
+<div class="trust">
+  <p>Based on Roblox badge descriptions and community walkthroughs.</p>
+  <a href="/about/">About this wiki</a>
+</div>
+
+<section class="home-section" aria-labelledby="browse-title">
+  <div class="section-head">
+    <h2 id="browse-title">Browse guides</h2>
+    <a href="#book-title">More guides</a>
+  </div>
+  <ul class="browse">
+    {browse.map((b) => (
+      <li><a class="browse-card" href={b.href}>
+        <Shot shot={PAGE_IMAGES[b.href]} class="browse-img" />
+        <span class="browse-text"><span class="browse-title">{b.label}</span><span class="browse-note">{b.note}</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a></li>
+    ))}
+  </ul>
+</section>
+
+{ADS.enabled && <AdBanner desktop={ADS.leaderboard} mobile={ADS.mobile} class="ad-top ad-home" />}
+
+<div class="home-split">
+  <section aria-labelledby="book-title">
+    <div class="section-head"><h2 id="book-title">The guidebook</h2></div>
+    <a class="feature" href="/volume-2-walkthrough/"><img class="feature-img" src="/volume-two.png" width="768" height="432" loading="lazy" alt="Mulberry Volume 2"><span class="feature-text">
+      <span class="feature-kicker">Volume 2</span><span class="feature-title">The Silo Program</span><span class="feature-note">Find the missing piece before you reach the angel box.</span></span></a>
+    <ul class="rows">
+      {guidebook.map((g) => (
+        <li><a href={g.href}>
+          <span class="row-text"><span class="row-title">{g.label}</span><span class="row-note">{g.note}</span></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <aside class="game-card" aria-labelledby="game-title">
+    <h2 id="game-title" class="game-title">The game</h2>
+    <p>It?s 1997. Strange things have been happening near the family farm, and everyone in Mulberry County has to be inside by 8 p.m.</p>
+    <dl>
+      <div><dt>Developer</dt><dd>{DEVELOPER}</dd></div>
+      <div><dt>Platform</dt><dd>Roblox</dd></div>
+      <div><dt>Version</dt><dd>2.1.8 beta</dd></div>
+      <div><dt>Volumes</dt><dd>2</dd></div>
+    </dl>
+    <a class="btn-outline" href={ROBLOX_URL} rel="nofollow">Play on Roblox</a>
+    <p class="game-note">Game details from the official Roblox listing.</p>
+  </aside>
+</div>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div>
+    <h2 id="cta-title">Stuck on the bedroom files?</h2>
+    <p>Use 8137 on Section 4 at Henry?s desk. The bunker tape has a different lock.</p>
+  </div>
+  <a class="btn-outline" href="/codes/">Check both codes</a>
+</section>
+
+<section class="home-section faq" aria-labelledby="faq-title">
+  <div class="section-head"><h2 id="faq-title">Common questions</h2></div>
+  <details><summary>Which volume should I play first?</summary><p>Begin with <a href="/volume-1-walkthrough/">The Miller House</a>. The opening interview in <a href="/volume-2-walkthrough/">The Silo Program</a> gives away events at the farm.</p></details>
+  <details><summary>Can I lose the closet challenge?</summary><p>Yes. You can still reach the cornfield. Keeping the door closed earns <a href="/closet-and-cornfield/">Master of Fate</a>.</p></details>
+  <details><summary>How do I earn Star Student?</summary><p>Get a perfect homework score, including the opening name and math questions. Check the <a href="/homework-answers/">subject tables</a> before choosing a class.</p></details>
+  <details>
+  <summary>Is this the official site?</summary>
+  <p>No. This is a fan wiki. Read <a href="/about/">how we check our information</a>.</p>
+  </details>
+</section>
+</Base>

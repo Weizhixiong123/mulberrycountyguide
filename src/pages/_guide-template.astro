@@ -1,0 +1,43 @@
+---
+// Copy to src/pages/<slug>.astro for each guide (files starting with _ are not built).
+// Slug = the player's search phrase, short and hyphenated (e.g. how-to-install-mods).
+import Base from '../layouts/Base.astro';
+import SourceNote from '../components/SourceNote.astro';
+---
+<Base
+  title="GAME Topic: What the Player Gets (50-60 chars)"
+  description="140-160 chars that answer the question directly, using the words players search with."
+  h1="GAME topic"
+  updated="2026-01-01"
+>
+<div class="answer">
+<p class="answer-title">Quick answer</p>
+<p><strong>The direct answer in one or two sentences.</strong> Then the most important detail.</p>
+</div>
+
+<h2>Step-by-step</h2>
+<ol class="steps">
+  <li><strong>First action.</strong> Detail. Link related topics where they come up, e.g. the <a href="/controls/">controls</a>.</li>
+  <li><strong>Second action.</strong> Detail.</li>
+</ol>
+
+<h2>Reference table</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Thing</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row">Name</th><td>Effect</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note"><p><strong>Tip:</strong> a short aside.</p></div>
+<div class="note warn"><p><strong>Careful:</strong> something that can break the game or lose progress.</p></div>
+
+<h2>Common questions</h2>
+<details>
+<summary>A question players ask?</summary>
+<p>The answer.</p>
+</details>
+<SourceNote refs={["one"]} />
+</Base>

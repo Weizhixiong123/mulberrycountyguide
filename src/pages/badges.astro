@@ -1,0 +1,56 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import SourceNote from '../components/SourceNote.astro';
+---
+<Base
+  title="Mulberry County Badge Checklist for Volume 1 and Volume 2"
+  description="Track Mulberry County badges on this device, from Star Student and Master of Fate to Star Employee and Marked. Check the conditions before replaying."
+  h1="Badge checklist"
+  updated="2026-12-13"
+>
+<div class="answer">
+  <p class="answer-title">Quick answer</p>
+  <p><strong>Reborn and Marked are the two volume clears.</strong> For optional challenges, start with the <a href="/homework-answers/">homework key</a> and keep the <a href="/efi2-answers/">training answers</a> handy.</p>
+</div>
+
+<p>Tick the badges you own. This checklist saves in this browser when storage is available. It does not connect to your Roblox account.</p>
+<p id="progress" aria-live="polite"></p>
+<h2>The Miller House</h2>
+<div class="checks">
+<label><input type="checkbox" value="student"> Star Student — perfect homework score</label>
+<label><input type="checkbox" value="files"> De-classified — open the extra documents</label>
+<label><input type="checkbox" value="closet"> Master of Fate — keep the closet closed</label>
+<label><input type="checkbox" value="reborn"> Reborn — complete Volume 1</label>
+</div>
+<p>Check the <a href="/codes/#bedroom-files">bedroom passcode</a> before leaving the desk. A failed <a href="/closet-and-cornfield/">closet defense</a> still lets you earn Reborn.</p>
+<h2>The Silo Program</h2>
+<div class="checks">
+<label><input type="checkbox" value="star"> Star Employee — all quiz choices correct</label>
+<label><input type="checkbox" value="worst"> Worst Employee — all quiz choices wrong</label>
+<label><input type="checkbox" value="secret"> Secret Tape — enter the correct code</label>
+<label><input type="checkbox" value="wall"> Un-classified — locate the files behind the wall</label>
+<label><input type="checkbox" value="marked"> Marked — complete Volume 2</label>
+</div>
+<p>Plan separate attempts for the employee badges. Check the <a href="/secret-tapes/#bunker-recording">bunker tape</a> before moving on to the <a href="/volume-2-walkthrough/#break-free">final trail</a>.</p>
+<h2>Other Roblox badges</h2>
+<p>The list above focuses on nine goals with clear conditions. Roblox also lists The Beginning, Broken Bones, Long Arms, A New Beginning, X-Ray, Strange Bones, Forbidden Door and The End is Coming. Their descriptions leave some steps unclear.</p>
+<p>Early Peepers, That wasn’t so hard! and DEMO refer to early access, an Easter event and the demo respectively. Check availability in the current game before planning a replay.</p>
+<script>
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.checks input'));
+  const progress = document.querySelector('#progress')!;
+  let saved = true;
+  function refresh() {
+    progress.textContent = boxes.filter(b => b.checked).length + ' of ' + boxes.length + ' tracked badges' + (saved ? '' : ' · Storage unavailable');
+  }
+  for (const box of boxes) {
+    const key = 'mulberry.badge.' + box.value;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch { saved = false; }
+    box.addEventListener('change', () => {
+      try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch { saved = false; }
+      refresh();
+    });
+  }
+  refresh();
+</script>
+<SourceNote refs={["badges","one","two"]} />
+</Base>

@@ -1,0 +1,6 @@
+﻿---
+import type { Shot } from '../data/images';
+interface Props { shot: Shot; eager?:boolean; class?:string }
+const {shot,eager,class:className}=Astro.props;
+---
+<img src={shot.src} alt={shot.alt} class={className} width="150" height="150" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} />
