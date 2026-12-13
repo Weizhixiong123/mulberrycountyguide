@@ -11,6 +11,7 @@ export const guides = {
   quiz: { href:'/efi2-answers/', label:'EFI2 quiz answers', note:'All ten questions on the training tape', icon:'employee' },
   closet: { href:'/closet-and-cornfield/', label:'Closet and cornfield', note:'Keep the door shut and navigate the maze', icon:'closet' },
   tapes: { href:'/secret-tapes/', label:'Secret tapes', note:'Find the lobby recording and Session 54', icon:'tape' },
+  endings: { href:'/endings/', label:'Endings explained', note:'How each volume ends and what Volume 3 sets up', icon:'icon' },
   badges: { href:'/badges/', label:'Badge checklist', note:'Track your progress across both volumes', icon:'key' },
 };
 const g = guides;
@@ -18,12 +19,13 @@ export type NavLink = { href:string; label:string };
 const home = {href:'/',label:'Home'};
 export const MAIN_NAV = [home,{...g.one,label:'Volume 1'},{...g.two,label:'Volume 2'},{...g.homework,label:'Homework'},{...g.codes,label:'Codes'},{...g.badges,label:'Badges'}];
 export const SIDEBAR: { title:string; links:NavLink[] }[] = [
- {title:'Walkthroughs', links:[g.one,g.two,g.closet]},
+ {title:'Walkthroughs', links:[g.one,g.two,g.closet,g.endings]},
  {title:'Puzzle answers', links:[g.homework,g.quiz,g.codes]},
  {title:'Collectibles', links:[g.tapes,g.badges]},
  {title:'Site',links:[home,{href:'/about/',label:'About and sources'}]},
 ];
 export const SEARCH_WORDS = [
+ ['ending|endings|finale|cliffhanger|three|3',g.endings.href],
  ['8137|7416527|code|password|section|digits?|lock|classified',g.codes.href],
  ['efi|employee|training',g.quiz.href],
  ['biology|astronomy|homework|math|student|school|quiz',g.homework.href],
