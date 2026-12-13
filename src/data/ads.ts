@@ -4,12 +4,12 @@
 export type Banner = { key: string; width: number; height: number };
 
 export const ADS = {
-  enabled: false,
+  enabled: true,
   host: 'https://bauval.org',
-  nativeKey: '',
-  leaderboard: { key: '', width: 728, height: 90 },
-  mobile: { key: '', width: 320, height: 50 },
-  rectangle: { key: '', width: 300, height: 250 },
+  nativeKey: 'eca66e1f2ecf139534e206060eb37e34',
+  leaderboard: { key: '83fc318809a724bb7e569ff54b12e7e3', width: 728, height: 90 },
+  mobile: { key: 'b7a62d592458685a39b0229fcf9bfcf2', width: 320, height: 50 },
+  rectangle: { key: '1c426e34b3a37a86a0b4076ca3f18460', width: 300, height: 250 },
   /** 160x600 side banners on wide screens. Empty key = not shown. */
   skyscraper: { key: '', width: 160, height: 600 },
 } satisfies {

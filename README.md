@@ -18,7 +18,7 @@ The Worker is named `mulberrycountyguide`. The custom domain, directory routing 
 - Edit navigation, search terms and next reads in `src/data/nav.ts` and `src/data/related.ts`. Search matches page labels before vocabulary rules.
 - Keep official Roblox artwork in `public/`. The game icon, Volume 2 thumbnail and badge images are original PNG files from Jackool Studios via Roblox thumbnails for universe 9297902951. CSS controls framing.
 - The source links in `src/components/SourceNote.astro` distinguish community routes from Roblox badge descriptions. The checklist saves all 20 Roblox badges to local storage. Seven hidden badges show only their Roblox description until a method is verified.
-- Advertising is disabled. Supply site-specific native, 728x90, 320x50, 300x250 and 160x600 zones in `src/data/ads.ts` before enabling it.
+- Advertising is enabled in `src/data/ads.ts` with this site's native, 728x90, 320x50 and 300x250 zones. The 160x600 side banners stay off until a skyscraper key is added. About, 404 and noindex pages show no ads.
 
 ## Verification backlog
 
