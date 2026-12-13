@@ -17,7 +17,7 @@ The Worker is named `mulberrycountyguide`. The custom domain, directory routing 
 - Add guides in `src/pages` using the underscored template. Set the updated date for the sitemap and link the guide from existing articles.
 - Edit navigation, search terms and next reads in `src/data/nav.ts` and `src/data/related.ts`. Search matches page labels before vocabulary rules.
 - Keep official Roblox artwork in `public/`. The game icon, Volume 2 thumbnail and badge images are original PNG files from Jackool Studios via Roblox thumbnails for universe 9297902951. CSS controls framing.
-- The source links in `src/components/SourceNote.astro` distinguish community routes from Roblox badge descriptions. The checklist saves nine goals to local storage.
+- The source links in `src/components/SourceNote.astro` distinguish community routes from Roblox badge descriptions. The checklist saves all 20 Roblox badges to local storage. Seven hidden badges show only their Roblox description until a method is verified.
 - Advertising is disabled. Supply site-specific native, 728x90, 320x50, 300x250 and 160x600 zones in `src/data/ads.ts` before enabling it.
 
 ## Verification backlog
