@@ -11,7 +11,7 @@ export const ADS = {
   mobile: { key: 'b7a62d592458685a39b0229fcf9bfcf2', width: 320, height: 50 },
   rectangle: { key: '1c426e34b3a37a86a0b4076ca3f18460', width: 300, height: 250 },
   /** 160x600 side banners on wide screens. Empty key = not shown. */
-  skyscraper: { key: '', width: 160, height: 600 },
+  skyscraper: { key: 'a9f7e2d8c5a8466508170482cd923b51', width: 160, height: 600 },
 } satisfies {
   enabled: boolean;
   host: string;
