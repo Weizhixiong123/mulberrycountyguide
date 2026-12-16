@@ -25,7 +25,7 @@ export const SIDEBAR: { title:string; links:NavLink[] }[] = [
  {title:'Site',links:[home,{href:'/about/',label:'About and sources'}]},
 ];
 export const SEARCH_WORDS = [
- ['ending|endings|finale|cliffhanger|three|3',g.endings.href],
+ ['ending|endings|finale|cliffhanger|three|3|release|silo program end',g.endings.href],
  ['8137|7416527|code|password|section|digits?|lock|classified',g.codes.href],
  ['efi|employee|training',g.quiz.href],
  ['biology|astronomy|homework|math|student|school|quiz',g.homework.href],
